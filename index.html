@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pac-Man Arcade Classique</title>
+  <!-- Google Font: Retro Arcade Pixel Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="arcade-container">
+    <!-- Marquee Banner -->
+    <div class="arcade-marquee">
+      <div class="marquee-text glow-yellow">PAC-MAN</div>
+      <div class="marquee-subtitle">CLASSIC ARCADE</div>
+    </div>
+
+    <!-- Main Cabinet Screen Outer -->
+    <div class="cabinet-bezel">
+      <!-- Top Stats Bar -->
+      <div class="cabinet-header">
+        <div class="score-container">
+          <div class="label">1UP</div>
+          <div id="score" class="value">00</div>
+        </div>
+        <div class="score-container">
+          <div class="label">HIGH SCORE</div>
+          <div id="high-score" class="value">00</div>
+        </div>
+      </div>
+
+      <!-- CRT Screen Wrapper -->
+      <div class="crt-screen" id="screen-container">
+        <!-- Scanlines overlay -->
+        <div class="scanlines"></div>
+        <div class="screen-flicker"></div>
+        
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="448" height="496"></canvas>
+
+        <!-- Overlay screens -->
+        <div id="start-screen" class="overlay-screen">
+          <div class="flash-text">INSERT COIN</div>
+          <div class="cta-text">APPUYEZ SUR ESPACE<br>OU INSÉREZ UNE PIÈCE</div>
+          <div class="character-preview">
+            <div class="preview-row"><span class="ghost-char red-text">■</span> BLINKY - "SHADOW"</div>
+            <div class="preview-row"><span class="ghost-char pink-text">■</span> PINKY - "SPEEDY"</div>
+            <div class="preview-row"><span class="ghost-char cyan-text">■</span> INKY - "BASHFUL"</div>
+            <div class="preview-row"><span class="ghost-char orange-text">■</span> CLYDE - "POKEY"</div>
+          </div>
+        </div>
+
+        <div id="game-over-screen" class="overlay-screen hidden">
+          <div class="game-over-text">GAME OVER</div>
+          <div class="cta-text">APPUYEZ SUR ESPACE<br>POUR RECOMMENCER</div>
+        </div>
+
+        <div id="ready-screen" class="overlay-screen hidden">
+          <div class="ready-text">READY!</div>
+        </div>
+
+        <div id="paused-screen" class="overlay-screen hidden">
+          <div class="paused-text">PAUSE</div>
+        </div>
+      </div>
+
+      <!-- Cabinet Footer Panel (Lives, Level, Audio Control) -->
+      <div class="cabinet-footer">
+        <div class="lives-container">
+          <div class="label">LIVES:</div>
+          <div id="lives-display" class="lives-icons">
+            <!-- Dynamically populated with pacman shapes -->
+          </div>
+        </div>
+        
+        <div class="controls-info">
+          <span>Touche P : Pause</span>
+          <span>Touche M : Son On/Off</span>
+        </div>
+
+        <div class="level-container">
+          <div class="label">STAGE:</div>
+          <div id="level-display" class="value">1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arcade Control Panel Mockup -->
+    <div class="arcade-control-panel">
+      <div class="joystick-assembly">
+        <div class="joystick-base">
+          <div class="joystick-shaft" id="joystick-shaft">
+            <div class="joystick-ball"></div>
+          </div>
+        </div>
+        <div class="control-label">DIRECTION</div>
+      </div>
+
+      <div class="action-buttons">
+        <div class="btn-group">
+          <button class="arcade-btn btn-red" id="btn-sound" title="Mute/Unmute">
+            <span class="btn-cap"></span>
+          </button>
+          <span class="btn-label">AUDIO</span>
+        </div>
+        <div class="btn-group">
+          <button class="arcade-btn btn-yellow" id="btn-pause" title="Pause Game">
+            <span class="btn-cap"></span>
+          </button>
+          <span class="btn-label">PAUSE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coin Door Mockup at the Bottom -->
+    <div class="coin-door">
+      <div class="coin-slots">
+        <div class="coin-slot" id="insert-coin-btn">
+          <div class="slot-text">25¢</div>
+          <div class="coin-insert-hole"></div>
+          <div class="coin-return-btn" id="coin-lamp">INSERT COIN</div>
+        </div>
+      </div>
+      <div class="door-brand">MIDWAY CO.</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
